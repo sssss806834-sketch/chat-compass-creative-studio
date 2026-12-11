@@ -167,6 +167,15 @@ function Index() {
             <p className="mt-4 text-xs font-medium text-primary">Start new chat →</p>
           </button>
         ))}
+        <Link
+          to="/anime"
+          className="group rounded-2xl border bg-card p-5 text-left transition hover:-translate-y-0.5 hover:border-primary"
+        >
+          <div className="text-3xl">🎌</div>
+          <h2 className="mt-3 text-lg font-semibold">Script to Anime Video</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Turn your script into an anime clip</p>
+          <p className="mt-4 text-xs font-medium text-primary">Create video →</p>
+        </Link>
       </div>
     </main>
   );
