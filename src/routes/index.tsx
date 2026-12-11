@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { KEY_STORAGE, MODES } from "@/lib/modes";
+import { DEFAULT_MODEL, KEY_STORAGE, MODELS, MODEL_STORAGE, MODES } from "@/lib/modes";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Groq Chat — Pick a mode" }, { name: "description", content: "Four AI chat modes powered by Groq." }] }),
@@ -11,10 +11,12 @@ function Index() {
   const [key, setKey] = useState("");
   const [saved, setSaved] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [model, setModel] = useState(DEFAULT_MODEL);
   useEffect(() => {
     const k = localStorage.getItem(KEY_STORAGE) ?? "";
     setKey(k);
     setSaved(!!k);
+    setModel(localStorage.getItem(MODEL_STORAGE) ?? DEFAULT_MODEL);
   }, []);
   const save = () => {
     const k = key.trim();
@@ -22,6 +24,10 @@ function Index() {
     localStorage.setItem(KEY_STORAGE, k);
     setSaved(true);
     setEditing(false);
+  };
+  const pickModel = (id: string) => {
+    setModel(id);
+    localStorage.setItem(MODEL_STORAGE, id);
   };
   return (
     <main className="mx-auto min-h-screen max-w-2xl px-5 py-10">
@@ -49,6 +55,23 @@ function Index() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="mt-4 rounded-2xl border bg-card p-4">
+        <label htmlFor="model" className="text-sm font-medium">Model</label>
+        <p className="mt-1 text-xs text-muted-foreground">Pick the AI that answers. It applies to every mode.</p>
+        <select
+          id="model"
+          value={model}
+          onChange={(e) => pickModel(e.target.value)}
+          className="mt-3 w-full appearance-none rounded-xl border bg-input/30 px-3 py-2.5 text-sm outline-hidden focus:border-primary"
+        >
+          {MODELS.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.label} — {m.note}
+            </option>
+          ))}
+        </select>
       </section>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

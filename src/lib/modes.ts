@@ -14,3 +14,27 @@ export const MODES: Mode[] = [
   { id: "qa", title: "All-Rounder Q&A", emoji: "💡", tagline: "Clear answers to any question", prompt: "You are a smart, helpful assistant that answers every type of question clearly, accurately, and simply.", greeting: "Ask me anything!" },
 ];
 export const KEY_STORAGE = "groq_api_key";
+
+export const MODEL_STORAGE = "groq_model";
+export const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+
+export interface ModelOption {
+  id: string;
+  label: string;
+  note: string;
+}
+
+export const MODELS: ModelOption[] = [
+  { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B", note: "Balanced — default" },
+  { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant", note: "Fastest replies" },
+  { id: "meta-llama/llama-4-scout-17b-16e-instruct", label: "Llama 4 Scout 17B", note: "Newer Llama 4" },
+  { id: "meta-llama/llama-4-maverick-17b-128e-instruct", label: "Llama 4 Maverick 17B", note: "Stronger reasoning" },
+  { id: "openai/gpt-oss-20b", label: "GPT-OSS 20B", note: "Fast and capable" },
+  { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B", note: "Most capable" },
+  { id: "qwen/qwen3-32b", label: "Qwen3 32B", note: "Great for Hinglish" },
+  { id: "moonshotai/kimi-k2-instruct", label: "Kimi K2 Instruct", note: "Advanced reasoning" },
+];
+
+export function modelLabel(id: string): string {
+  return MODELS.find((m) => m.id === id)?.label ?? id;
+}

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { KEY_STORAGE, MODES } from "@/lib/modes";
+import { DEFAULT_MODEL, KEY_STORAGE, MODEL_STORAGE, MODES, modelLabel } from "@/lib/modes";
 
 export const Route = createFileRoute("/chat/$mode")({
   loader: ({ params }) => {
@@ -23,9 +23,14 @@ function Chat() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [model, setModel] = useState(DEFAULT_MODEL);
   const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs]);
+
+  useEffect(() => {
+    setModel(localStorage.getItem(MODEL_STORAGE) || DEFAULT_MODEL);
+  }, []);
 
   const send = async () => {
     const text = input.trim();
@@ -41,10 +46,10 @@ function Chat() {
       const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-        body: JSON.stringify({ model: "llama-3.3-70b-versatile", stream: true, messages: [{ role: "system", content: mode.prompt }, ...history] }),
+        body: JSON.stringify({ model, stream: true, messages: [{ role: "system", content: mode.prompt }, ...history] }),
       });
       if (!res.ok || !res.body) {
-        throw new Error(res.status === 401 ? "Your API key was rejected. Check it on the home screen." : res.status === 429 ? "Rate limit reached — wait a moment and try again." : "The AI couldn't reply. Please try again.");
+        throw new Error(res.status === 401 ? "Your API key was rejected. Check it on the home screen." : res.status === 429 ? "Rate limit reached — wait a moment and try again." : res.status === 400 || res.status === 404 ? `The model "${modelLabel(model)}" isn't available for your key. Pick another one on the home screen.` : "The AI couldn't reply. Please try again.");
       }
       const reader = res.body.getReader();
       const dec = new TextDecoder();
@@ -82,7 +87,10 @@ function Chat() {
       <header className="flex items-center gap-3 border-b px-4 py-3">
         <Link to="/" className="rounded-lg border px-3 py-1.5 text-sm">← Back</Link>
         <span className="text-xl">{mode.emoji}</span>
-        <h1 className="min-w-0 truncate font-semibold">{mode.title}</h1>
+        <div className="min-w-0">
+          <h1 className="truncate font-semibold">{mode.title}</h1>
+          <p className="truncate text-xs text-muted-foreground">{modelLabel(model)}</p>
+        </div>
       </header>
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
         {msgs.map((m, i) => (
