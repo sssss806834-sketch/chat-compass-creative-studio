@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches each saved chat as a dedicated thread page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/chat/friendly/saved-thread-123");
+
+    expect(matches.at(-1)?.routeId).toBe("/chat/$mode/$threadId");
+  });
 });

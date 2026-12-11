@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HistoryRouteImport } from './routes/history'
 import { Route as ChatModeRouteImport } from './routes/chat.$mode'
+import { Route as ChatModeThreadIdRouteImport } from './routes/chat.$mode.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatModeRoute = ChatModeRouteImport.update({
@@ -22,31 +29,43 @@ const ChatModeRoute = ChatModeRouteImport.update({
   path: '/chat/$mode',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatModeThreadIdRoute = ChatModeThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => ChatModeRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/chat/$mode': typeof ChatModeRoute
+  '/history': typeof HistoryRoute
+  '/chat/$mode': typeof ChatModeRouteWithChildren
+  '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/chat/$mode': typeof ChatModeRoute
+  '/history': typeof HistoryRoute
+  '/chat/$mode': typeof ChatModeRouteWithChildren
+  '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/chat/$mode': typeof ChatModeRoute
+  '/history': typeof HistoryRoute
+  '/chat/$mode': typeof ChatModeRouteWithChildren
+  '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chat/$mode'
+  fullPaths: '/' | '/history' | '/chat/$mode' | '/chat/$mode/$threadId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat/$mode'
-  id: '__root__' | '/' | '/chat/$mode'
+  to: '/' | '/history' | '/chat/$mode' | '/chat/$mode/$threadId'
+  id: '__root__' | '/' | '/history' | '/chat/$mode' | '/chat/$mode/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ChatModeRoute: typeof ChatModeRoute
+  HistoryRoute: typeof HistoryRoute
+  ChatModeRoute: typeof ChatModeRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +77,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chat/$mode': {
       id: '/chat/$mode'
       path: '/chat/$mode'
@@ -65,12 +91,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatModeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat/$mode/$threadId': {
+      id: '/chat/$mode/$threadId'
+      path: '/$threadId'
+      fullPath: '/chat/$mode/$threadId'
+      preLoaderRoute: typeof ChatModeThreadIdRouteImport
+      parentRoute: typeof ChatModeRoute
+    }
   }
 }
 
+interface ChatModeRouteChildren {
+  ChatModeThreadIdRoute: typeof ChatModeThreadIdRoute
+}
+
+const ChatModeRouteChildren: ChatModeRouteChildren = {
+  ChatModeThreadIdRoute: ChatModeThreadIdRoute,
+}
+
+const ChatModeRouteWithChildren = ChatModeRoute._addFileChildren(
+  ChatModeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ChatModeRoute: ChatModeRoute,
+  HistoryRoute: HistoryRoute,
+  ChatModeRoute: ChatModeRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
