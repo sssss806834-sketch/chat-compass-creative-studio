@@ -47,6 +47,7 @@ export const MODES: Mode[] = [
   },
 ];
 export const KEY_STORAGE = "groq_api_key";
+export const FAL_KEY_STORAGE = "fal_api_key";
 
 export const MODEL_STORAGE = "groq_model";
 export const DEFAULT_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";

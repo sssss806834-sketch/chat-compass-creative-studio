@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { History } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FalKeySettings } from "@/components/fal-key-settings";
 import { createThread, readThreads } from "@/lib/chat-storage";
 import { DEFAULT_MODEL, KEY_STORAGE, MODELS, MODEL_STORAGE, MODES, type Mode } from "@/lib/modes";
 
@@ -70,17 +71,20 @@ function Index() {
           </h1>
           <p className="mt-1 text-muted-foreground">Choose a mode to start a new saved chat.</p>
         </div>
-        <Link
-          to="/history"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm font-medium transition hover:border-primary"
-        >
-          <History className="size-4" /> History
-          {historyCount > 0 && (
-            <span className="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
-              {historyCount}
-            </span>
-          )}
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            to="/history"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm font-medium transition hover:border-primary"
+          >
+            <History className="size-4" /> History
+            {historyCount > 0 && (
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                {historyCount}
+              </span>
+            )}
+          </Link>
+          <FalKeySettings />
+        </div>
       </div>
 
       <section className="mt-6 rounded-2xl border bg-card p-4">
