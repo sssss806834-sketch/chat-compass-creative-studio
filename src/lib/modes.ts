@@ -16,7 +16,7 @@ export const MODES: Mode[] = [
 export const KEY_STORAGE = "groq_api_key";
 
 export const MODEL_STORAGE = "groq_model";
-export const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+export const DEFAULT_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
 
 export interface ModelOption {
   id: string;
@@ -25,9 +25,9 @@ export interface ModelOption {
 }
 
 export const MODELS: ModelOption[] = [
-  { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B", note: "Balanced — default" },
+  { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B", note: "Balanced" },
   { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant", note: "Fastest replies" },
-  { id: "meta-llama/llama-4-scout-17b-16e-instruct", label: "Llama 4 Scout 17B", note: "Newer Llama 4" },
+  { id: "meta-llama/llama-4-scout-17b-16e-instruct", label: "Llama 4 Scout 17B", note: "Newer Llama 4 — default" },
   { id: "meta-llama/llama-4-maverick-17b-128e-instruct", label: "Llama 4 Maverick 17B", note: "Stronger reasoning" },
   { id: "openai/gpt-oss-20b", label: "GPT-OSS 20B", note: "Fast and capable" },
   { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B", note: "Most capable" },
