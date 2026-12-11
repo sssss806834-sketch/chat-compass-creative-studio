@@ -7,12 +7,12 @@ import { DEFAULT_MODEL, KEY_STORAGE, MODELS, MODEL_STORAGE, MODES, type Mode } f
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Groq Chat — Pick a mode" },
+      { title: "Saqib.ai — Pick a mode" },
       {
         name: "description",
         content: "Four AI chat modes with saved history and Hindi or English voice input.",
       },
-      { property: "og:title", content: "Groq Chat — Pick a mode" },
+      { property: "og:title", content: "Saqib.ai — Pick a mode" },
       {
         property: "og:description",
         content: "Four AI chat modes with saved history and Hindi or English voice input.",
@@ -66,7 +66,7 @@ function Index() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Groq <span className="text-primary">Chat</span>
+            Saqib<span className="text-primary">.ai</span>
           </h1>
           <p className="mt-1 text-muted-foreground">Choose a mode to start a new saved chat.</p>
         </div>

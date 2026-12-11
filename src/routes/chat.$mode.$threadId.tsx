@@ -42,18 +42,18 @@ export const Route = createFileRoute("/chat/$mode/$threadId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.mode.title} — Groq Chat` : "Saved Chat — Groq Chat" },
+      { title: loaderData ? `${loaderData.mode.title} — Saqib.ai` : "Saved Chat — Saqib.ai" },
       {
         name: "description",
-        content: "A saved Groq Chat conversation with streaming replies and voice input.",
+        content: "A saved Saqib.ai conversation with streaming replies and voice input.",
       },
       {
         property: "og:title",
-        content: loaderData ? `${loaderData.mode.title} — Groq Chat` : "Saved Chat — Groq Chat",
+        content: loaderData ? `${loaderData.mode.title} — Saqib.ai` : "Saved Chat — Saqib.ai",
       },
       {
         property: "og:description",
-        content: "A saved Groq Chat conversation with streaming replies and voice input.",
+        content: "A saved Saqib.ai conversation with streaming replies and voice input.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -224,7 +224,8 @@ function ChatSession({ thread, mode }: { thread: ChatThread; mode: Mode }) {
           {mode.emoji}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-semibold">{mode.title}</h1>
+          <h1 className="truncate font-semibold">Saqib.ai</h1>
+          <p className="truncate text-xs text-muted-foreground">{mode.title}</p>
           <p className="truncate text-xs text-muted-foreground">{modelLabel(model)}</p>
         </div>
         <Link

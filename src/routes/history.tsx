@@ -7,12 +7,12 @@ import { MODES } from "@/lib/modes";
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "Chat History — Groq Chat" },
+      { title: "Chat History — Saqib.ai" },
       {
         name: "description",
-        content: "Reopen or delete your locally saved Groq Chat conversations.",
+        content: "Reopen or delete your locally saved Saqib.ai conversations.",
       },
-      { property: "og:title", content: "Chat History — Groq Chat" },
+      { property: "og:title", content: "Chat History — Saqib.ai" },
       {
         property: "og:description",
         content: "Your saved conversations, stored only in this browser.",

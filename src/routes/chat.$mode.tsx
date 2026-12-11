@@ -18,12 +18,12 @@ export const Route = createFileRoute("/chat/$mode")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `New ${loaderData.mode.title} — Groq Chat` : "New Chat — Groq Chat" },
-      { name: "description", content: "Start a new saved conversation in this Groq Chat mode." },
-      { property: "og:title", content: "Start a new Groq Chat" },
+      { title: loaderData ? `New ${loaderData.mode.title} — Saqib.ai` : "New Chat — Saqib.ai" },
+      { name: "description", content: "Start a new saved conversation in this Saqib.ai mode." },
+      { property: "og:title", content: "Start a new Saqib.ai" },
       {
         property: "og:description",
-        content: "Start a new saved conversation in this Groq Chat mode.",
+        content: "Start a new saved conversation in this Saqib.ai mode.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

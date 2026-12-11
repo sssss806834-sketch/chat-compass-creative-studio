@@ -1,5 +1,8 @@
 # Tasks
 
+- [x] Rename app identity, page titles, and home-screen names to Saqib.ai.
+- [x] Verify renamed mobile screens and manifest.
+
 - [x] Add standalone home-screen manifest, icons, mobile head tags, and safe-area sizing.
 - [ ] Remove published Lovable badge — blocked by the platform's editor/paid-plan requirement.
 - [x] Verify home-screen metadata and existing navigation.

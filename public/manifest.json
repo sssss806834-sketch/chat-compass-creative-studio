@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Groq Chat",
-  "short_name": "Groq Chat",
+  "name": "Saqib.ai",
+  "short_name": "Saqib.ai",
   "description": "Four AI chat modes with saved history and voice input.",
   "start_url": "/",
   "scope": "/",
