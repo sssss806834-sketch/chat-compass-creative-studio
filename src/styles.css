@@ -74,6 +74,7 @@
 
 :root {
   --radius: 0.75rem;
+  --app-shell: oklch(0 0 0);
   color-scheme: dark;
   --background: oklch(0.15 0.01 260);
   --foreground: oklch(0.984 0.003 247.858);
@@ -156,9 +157,56 @@
   }
 }
 
-.prose-chat p { margin: 0.35em 0; }
-.prose-chat ul, .prose-chat ol { margin: 0.35em 0; padding-left: 1.25em; }
-.prose-chat ul { list-style: disc; } .prose-chat ol { list-style: decimal; }
-.prose-chat strong { font-weight: 600; }
-.prose-chat h1, .prose-chat h2, .prose-chat h3 { font-weight: 700; margin: 0.6em 0 0.3em; }
-.prose-chat code { background: var(--muted); padding: 0 0.25em; border-radius: 4px; }
+html {
+  min-height: 100%;
+  background-color: var(--app-shell);
+}
+
+@media (display-mode: standalone) {
+  body {
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    overscroll-behavior-y: none;
+    background-color: var(--app-shell);
+  }
+
+  .h-dvh {
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .min-h-screen,
+  .min-h-dvh {
+    min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+
+.prose-chat p {
+  margin: 0.35em 0;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.35em 0;
+  padding-left: 1.25em;
+}
+.prose-chat ul {
+  list-style: disc;
+}
+.prose-chat ol {
+  list-style: decimal;
+}
+.prose-chat strong {
+  font-weight: 600;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-weight: 700;
+  margin: 0.6em 0 0.3em;
+}
+.prose-chat code {
+  background: var(--muted);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
