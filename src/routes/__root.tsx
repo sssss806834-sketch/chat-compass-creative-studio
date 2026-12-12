@@ -87,17 +87,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Saqib.ai" },
       { title: "Saqib.ai" },
-      { name: "description", content: "Saqib.ai — AI chat with four modes, powered by Groq" },
+      {
+        name: "description",
+        content: "Saqib.ai — Chat, photo answers, study, anime video, and image creation",
+      },
       { name: "author", content: "Saqib.ai" },
       { property: "og:title", content: "Saqib.ai" },
       {
         property: "og:description",
-        content: "Saqib.ai — AI chat with four modes, powered by Groq",
+        content: "Saqib.ai — Chat, photo answers, study, anime video, and image creation",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

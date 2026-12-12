@@ -1,4 +1,4 @@
-export type ModeId = "friendly" | "research" | "script" | "qa";
+export type ModeId = "friendly" | "research" | "script" | "qa" | "photo" | "study" | "image";
 export interface Mode {
   id: ModeId;
   title: string;
@@ -8,6 +8,30 @@ export interface Mode {
   greeting: string;
 }
 export const MODES: Mode[] = [
+  {
+    id: "photo",
+    title: "Photo Question Mode",
+    emoji: "📷",
+    tagline: "Ask about a photo",
+    prompt: "Answer questions about supplied photos.",
+    greeting: "What would you like to know about your photo?",
+  },
+  {
+    id: "study",
+    title: "Study Mode",
+    emoji: "📚",
+    tagline: "Learn something new",
+    prompt: "Teach patiently, explain homework and English step by step.",
+    greeting: "What are you learning today?",
+  },
+  {
+    id: "image",
+    title: "Image Maker Mode",
+    emoji: "🎨",
+    tagline: "Create an image",
+    prompt: "Create an image from the description.",
+    greeting: "What would you like to create?",
+  },
   {
     id: "friendly",
     title: "Friendly Chat",

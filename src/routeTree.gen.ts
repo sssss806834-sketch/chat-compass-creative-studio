@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnimeRouteImport } from './routes/anime'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ImageRouteImport } from './routes/image'
+import { Route as PhotoRouteImport } from './routes/photo'
+import { Route as StudyRouteImport } from './routes/study'
 import { Route as ChatModeRouteImport } from './routes/chat.$mode'
 import { Route as ChatModeThreadIdRouteImport } from './routes/chat.$mode.$threadId'
 
@@ -30,6 +33,21 @@ const HistoryRoute = HistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageRoute = ImageRouteImport.update({
+  id: '/image',
+  path: '/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoRoute = PhotoRouteImport.update({
+  id: '/photo',
+  path: '/photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyRoute = StudyRouteImport.update({
+  id: '/study',
+  path: '/study',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChatModeRoute = ChatModeRouteImport.update({
   id: '/chat/$mode',
   path: '/chat/$mode',
@@ -45,6 +63,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/anime': typeof AnimeRoute
   '/history': typeof HistoryRoute
+  '/image': typeof ImageRoute
+  '/photo': typeof PhotoRoute
+  '/study': typeof StudyRoute
   '/chat/$mode': typeof ChatModeRouteWithChildren
   '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
@@ -52,6 +73,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anime': typeof AnimeRoute
   '/history': typeof HistoryRoute
+  '/image': typeof ImageRoute
+  '/photo': typeof PhotoRoute
+  '/study': typeof StudyRoute
   '/chat/$mode': typeof ChatModeRouteWithChildren
   '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
@@ -60,20 +84,41 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/anime': typeof AnimeRoute
   '/history': typeof HistoryRoute
+  '/image': typeof ImageRoute
+  '/photo': typeof PhotoRoute
+  '/study': typeof StudyRoute
   '/chat/$mode': typeof ChatModeRouteWithChildren
   '/chat/$mode/$threadId': typeof ChatModeThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/anime' | '/history' | '/chat/$mode' | '/chat/$mode/$threadId'
+    | '/'
+    | '/anime'
+    | '/history'
+    | '/image'
+    | '/photo'
+    | '/study'
+    | '/chat/$mode'
+    | '/chat/$mode/$threadId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/anime' | '/history' | '/chat/$mode' | '/chat/$mode/$threadId'
+  to:
+    | '/'
+    | '/anime'
+    | '/history'
+    | '/image'
+    | '/photo'
+    | '/study'
+    | '/chat/$mode'
+    | '/chat/$mode/$threadId'
   id:
     | '__root__'
     | '/'
     | '/anime'
     | '/history'
+    | '/image'
+    | '/photo'
+    | '/study'
     | '/chat/$mode'
     | '/chat/$mode/$threadId'
   fileRoutesById: FileRoutesById
@@ -82,6 +127,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnimeRoute: typeof AnimeRoute
   HistoryRoute: typeof HistoryRoute
+  ImageRoute: typeof ImageRoute
+  PhotoRoute: typeof PhotoRoute
+  StudyRoute: typeof StudyRoute
   ChatModeRoute: typeof ChatModeRouteWithChildren
 }
 
@@ -106,6 +154,27 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image': {
+      id: '/image'
+      path: '/image'
+      fullPath: '/image'
+      preLoaderRoute: typeof ImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo': {
+      id: '/photo'
+      path: '/photo'
+      fullPath: '/photo'
+      preLoaderRoute: typeof PhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study': {
+      id: '/study'
+      path: '/study'
+      fullPath: '/study'
+      preLoaderRoute: typeof StudyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat/$mode': {
@@ -141,6 +210,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnimeRoute: AnimeRoute,
   HistoryRoute: HistoryRoute,
+  ImageRoute: ImageRoute,
+  PhotoRoute: PhotoRoute,
+  StudyRoute: StudyRoute,
   ChatModeRoute: ChatModeRouteWithChildren,
 }
 export const routeTree = rootRouteImport

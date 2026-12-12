@@ -5,6 +5,7 @@ export const CHAT_THREADS_STORAGE = "groq_chat_threads_v1";
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  image?: string;
 }
 
 export interface ChatThread {
@@ -21,7 +22,8 @@ function isChatMessage(value: unknown): value is ChatMessage {
   const message = value as Record<string, unknown>;
   return (
     (message["role"] === "user" || message["role"] === "assistant") &&
-    typeof message["content"] === "string"
+    typeof message["content"] === "string" &&
+    (message["image"] === undefined || typeof message["image"] === "string")
   );
 }
 

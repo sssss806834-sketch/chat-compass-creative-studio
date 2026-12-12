@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-router";
 import { ArrowLeft, MessageSquareText } from "lucide-react";
 import { createThread } from "@/lib/chat-storage";
+import { Button } from "@/components/ui/button";
 import { MODES } from "@/lib/modes";
 
 export const Route = createFileRoute("/chat/$mode")({
@@ -65,13 +66,13 @@ function NewChat() {
       </div>
       <h1 className="mt-5 text-2xl font-bold">{mode.title}</h1>
       <p className="mt-2 text-muted-foreground">{mode.greeting}</p>
-      <button
+      <Button
         type="button"
         onClick={start}
         className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
       >
         <MessageSquareText className="size-4" /> Start new chat
-      </button>
+      </Button>
       <Link
         to="/"
         className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"

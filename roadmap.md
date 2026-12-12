@@ -11,3 +11,9 @@
 - [x] Add a home-screen History page with reopen and delete actions.
 - [x] Add Hindi/English microphone dictation to the chat composer.
 - [x] Verify persistence, deletion, voice states, and existing model/key behavior.
+
+## Gemini-style redesign
+- [ ] Build unified light chat layout and five-mode sidebar.
+- [ ] Add photo upload and Gemini vision answers.
+- [ ] Add image creation and retain video, history, and voice.
+- [ ] Verify mobile/desktop screens and generation flows.
