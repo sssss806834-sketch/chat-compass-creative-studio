@@ -4,12 +4,12 @@ import { describe, expect, it } from "vitest";
 const manifest = JSON.parse(readFileSync("public/manifest.json", "utf8"));
 
 describe("Home-screen app settings", () => {
-  it("uses Saqib.ai as the installed app name", () => {
-    expect(manifest.name).toBe("Saqib.ai");
+  it("uses Vibe AI as the installed app name", () => {
+    expect(manifest.name).toBe("Vibe AI");
   });
 
-  it("uses Saqib.ai as the short home-screen name", () => {
-    expect(manifest.short_name).toBe("Saqib.ai");
+  it("uses Vibe AI as the short home-screen name", () => {
+    expect(manifest.short_name).toBe("Vibe AI");
   });
 
   it("opens in standalone mode", () => {

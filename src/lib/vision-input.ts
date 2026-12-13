@@ -21,7 +21,7 @@ export function visionMessages(input: z.infer<typeof visionInputSchema>): Gemini
     {
       role: "system",
       content:
-        "You are Saqib.ai. Look carefully at supplied photos and answer the user's question accurately. Do not invent details you cannot see. Match the user's language, including Hindi and Hinglish. If the photo is unclear, say so.",
+        "You are Vibe AI. Look carefully at supplied photos and answer the user's question accurately. Do not invent details you cannot see. Match the user's language, including Hindi and Hinglish. If the photo is unclear, say so.",
     },
     ...input.messages.map((m): GeminiChatMessage =>
       m.image

@@ -333,7 +333,7 @@ export function ChatWorkspace({
       <main className="workspace-body">
         {messages.length === 0 ? (
           <section className="welcome">
-            <Sparkles className="welcome-spark" strokeWidth={1.4} />
+            <img src="/vibe-logo.png" alt="Vibe AI logo" width={56} height={56} className="welcome-spark brand-logo" />
             <h1 className="brand-gradient">{active.heading}</h1>
             <p>{active.subtitle}</p>
             <div className="suggestions">
@@ -360,7 +360,7 @@ export function ChatWorkspace({
               <article
                 key={index}
                 className={`workspace-message is-${m.role}`}
-                aria-label={m.role === "user" ? "Your message" : "Saqib.ai answer"}
+                aria-label={m.role === "user" ? "Your message" : "Vibe AI answer"}
               >
                 {m.role === "assistant" && (
                   <Sparkles className="size-6 shrink-0 text-primary mt-1" />
@@ -380,7 +380,7 @@ export function ChatWorkspace({
                     <div className="mt-2 flex gap-2">
                       {m.image ? (
                         <Button asChild variant="ghost" size="icon" title="Download image">
-                          <a href={m.image} download="saqib-image.png" aria-label="Download image">
+                          <a href={m.image} download="vibe-ai-image.png" aria-label="Download image">
                             <Download />
                           </a>
                         </Button>

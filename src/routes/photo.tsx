@@ -3,12 +3,12 @@ import { ChatWorkspace } from "@/components/workspace/chat-workspace";
 export const Route = createFileRoute("/photo")({
   head: () => ({
     meta: [
-      { title: "Photo Questions — Saqib.ai" },
+      { title: "Photo Questions — Vibe AI" },
       {
         name: "description",
-        content: "Upload a photo and ask Saqib.ai questions with Gemini Vision.",
+        content: "Upload a photo and ask Vibe AI questions with Gemini Vision.",
       },
-      { property: "og:title", content: "Photo Questions — Saqib.ai" },
+      { property: "og:title", content: "Photo Questions — Vibe AI" },
       {
         property: "og:description",
         content: "Understand your photos with Gemini-powered answers.",

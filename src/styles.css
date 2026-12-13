@@ -98,14 +98,15 @@
   --input: oklch(0.9 0.009 255);
   --ring: var(--primary);
   --success: oklch(0.63 0.16 155);
-  --logo-blue: oklch(0.6 0.19 257);
-  --logo-violet: oklch(0.65 0.18 302);
-  --logo-coral: oklch(0.7 0.18 22);
+  --logo-pink: oklch(0.68 0.26 345);
+  --logo-violet: oklch(0.58 0.24 300);
+  --logo-blue: oklch(0.68 0.17 240);
+  --splash: oklch(0.13 0.06 275);
   --brand-gradient: linear-gradient(
     95deg,
-    var(--logo-blue) 5%,
-    var(--logo-violet) 58%,
-    var(--logo-coral) 100%
+    var(--logo-pink) 5%,
+    var(--logo-violet) 52%,
+    var(--logo-blue) 100%
   );
   --sidebar: oklch(0.97 0.005 255);
   --sidebar-foreground: var(--foreground);
@@ -305,8 +306,11 @@ textarea {
   gap: 8px;
 }
 .header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 23px;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
 }
 .header-chevron {
@@ -355,8 +359,8 @@ textarea {
   padding-bottom: 55px;
 }
 .welcome-spark {
-  width: 43px;
-  height: 43px;
+  width: 56px;
+  height: 56px;
   margin-bottom: 24px;
   color: var(--primary);
 }
@@ -629,5 +633,38 @@ textarea {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.brand-logo {
+  border-radius: 28%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.app-splash {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .app-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: var(--splash);
+    color: var(--primary-foreground);
+    font-size: 26px;
+    font-weight: 700;
+    pointer-events: none;
+    animation: app-splash-out 0.45s ease 0.9s forwards;
+  }
+}
+@keyframes app-splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }

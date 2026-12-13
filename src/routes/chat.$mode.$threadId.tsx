@@ -14,18 +14,18 @@ export const Route = createFileRoute("/chat/$mode/$threadId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.mode.title} — Saqib.ai` : "Saved Chat — Saqib.ai" },
+      { title: loaderData ? `${loaderData.mode.title} — Vibe AI` : "Saved Chat — Vibe AI" },
       {
         name: "description",
-        content: "A saved Saqib.ai conversation with streaming replies and voice input.",
+        content: "A saved Vibe AI conversation with streaming replies and voice input.",
       },
       {
         property: "og:title",
-        content: loaderData ? `${loaderData.mode.title} — Saqib.ai` : "Saved Chat — Saqib.ai",
+        content: loaderData ? `${loaderData.mode.title} — Vibe AI` : "Saved Chat — Vibe AI",
       },
       {
         property: "og:description",
-        content: "A saved Saqib.ai conversation with streaming replies and voice input.",
+        content: "A saved Vibe AI conversation with streaming replies and voice input.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

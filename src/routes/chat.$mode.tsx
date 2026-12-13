@@ -19,12 +19,12 @@ export const Route = createFileRoute("/chat/$mode")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `New ${loaderData.mode.title} — Saqib.ai` : "New Chat — Saqib.ai" },
-      { name: "description", content: "Start a new saved conversation in this Saqib.ai mode." },
-      { property: "og:title", content: "Start a new Saqib.ai" },
+      { title: loaderData ? `New ${loaderData.mode.title} — Vibe AI` : "New Chat — Vibe AI" },
+      { name: "description", content: "Start a new saved conversation in this Vibe AI mode." },
+      { property: "og:title", content: "Start a new Vibe AI" },
       {
         property: "og:description",
-        content: "Start a new saved conversation in this Saqib.ai mode.",
+        content: "Start a new saved conversation in this Vibe AI mode.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

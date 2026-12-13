@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Plus, History, PanelLeftClose, Sparkles, ArrowUpRight } from "lucide-react";
+import { Menu, Plus, History, PanelLeftClose, ArrowUpRight } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FalKeySettings } from "@/components/fal-key-settings";
@@ -29,8 +29,8 @@ export function WorkspaceShell({
           {expanded ? <PanelLeftClose /> : <Menu />}
         </Button>
         <div className="sidebar-brand">
-          <Sparkles className="text-primary size-5" />
-          <span>Saqib.ai</span>
+          <img src="/vibe-logo.png" alt="" width={28} height={28} className="brand-logo" />
+          <span>Vibe AI</span>
         </div>
         <Button
           variant="secondary"
@@ -78,20 +78,21 @@ export function WorkspaceShell({
       <div className="workspace-main">
         <header className="workspace-header">
           <Link to="/" className="header-brand">
-            Saqib<span className="brand-gradient">.ai</span>
+            <img src="/vibe-logo.png" alt="" width={32} height={32} className="brand-logo" />
+            <span className="brand-gradient">Vibe AI</span>
             <span className="header-chevron">⌄</span>
           </Link>
           <div className="header-right">
             <span className="mode-badge">{active.short}</span>
             <FalKeySettings />
-            <div className="profile-avatar" title="Saqib">
+            <div className="profile-avatar" title="Your profile">
               S
             </div>
           </div>
         </header>
         {children}
         <div className="workspace-footer">
-          Saqib.ai can make mistakes. A little double-check never hurts.
+          Vibe AI can make mistakes. A little double-check never hurts.
           <ArrowUpRight className="size-3" />
         </div>
       </div>

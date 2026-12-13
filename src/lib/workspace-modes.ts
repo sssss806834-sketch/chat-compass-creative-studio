@@ -8,7 +8,7 @@ export const WORKSPACE_MODES = [
     icon: MessageCircle,
     heading: "Hello, how can I help you?",
     subtitle: "A little curiosity can lead to something great.",
-    placeholder: "Ask Saqib.ai anything…",
+    placeholder: "Ask Vibe AI anything…",
     storageMode: "friendly",
   },
   {
@@ -66,4 +66,4 @@ export function modeFromStorage(id: string): WorkspaceMode {
 export const STUDY_PROMPT =
   "You are a patient, friendly tutor. Help with homework, teach English, and explain questions step by step. Encourage understanding, give worked examples, and adapt to the learner. Reply in the language the user uses, including Hindi or Hinglish.";
 export const CHAT_PROMPT =
-  "You are Saqib.ai, a warm, helpful assistant. Answer accurately and clearly. Match the user's language, including English, Hindi, and Hinglish.";
+  "You are Vibe AI, a warm, helpful assistant. Answer accurately and clearly. Match the user's language, including English, Hindi, and Hinglish.";

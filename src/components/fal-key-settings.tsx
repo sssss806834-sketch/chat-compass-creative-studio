@@ -50,7 +50,7 @@ export function FalKeySettings() {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Settings</DialogTitle>
+          <DialogTitle>Vibe AI Settings</DialogTitle>
           <DialogDescription>
             Your keys stay in this browser. Photo answers and image creation use AI credits.
           </DialogDescription>

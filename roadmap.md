@@ -1,6 +1,6 @@
 # Tasks
 
-- [x] Rename app identity, page titles, and home-screen names to Saqib.ai.
+- [x] Rename app identity, page titles, and home-screen names to Vibe AI, with the new V logo as icon, splash and in-app logo.
 - [x] Verify renamed mobile screens and manifest.
 
 - [x] Add standalone home-screen manifest, icons, mobile head tags, and safe-area sizing.
@@ -13,7 +13,7 @@
 - [x] Verify persistence, deletion, voice states, and existing model/key behavior.
 
 ## Gemini-style redesign
-- [ ] Build unified light chat layout and five-mode sidebar.
-- [ ] Add photo upload and Gemini vision answers.
-- [ ] Add image creation and retain video, history, and voice.
-- [ ] Verify mobile/desktop screens and generation flows.
+- [x] Build unified light chat layout and five-mode sidebar.
+- [x] Add photo upload and Gemini vision answers.
+- [x] Add image creation and retain video, history, and voice.
+- [x] Verify mobile/desktop screens and photo answers (image and video creation not test-run).

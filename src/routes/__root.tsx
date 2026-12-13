@@ -85,17 +85,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Saqib.ai" },
-      { title: "Saqib.ai" },
+      { name: "apple-mobile-web-app-title", content: "Vibe AI" },
+      { title: "Vibe AI" },
       {
         name: "description",
-        content: "Saqib.ai — Chat, photo answers, study, anime video, and image creation",
+        content: "Vibe AI — Chat, photo answers, study, anime video, and image creation",
       },
-      { name: "author", content: "Saqib.ai" },
-      { property: "og:title", content: "Saqib.ai" },
+      { name: "author", content: "Vibe AI" },
+      { property: "og:title", content: "Vibe AI" },
       {
         property: "og:description",
-        content: "Saqib.ai — Chat, photo answers, study, anime video, and image creation",
+        content: "Vibe AI — Chat, photo answers, study, anime video, and image creation",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.json" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png", sizes: "180x180" },
     ],
@@ -127,6 +127,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <div className="app-splash" aria-hidden="true">
+          <img src="/vibe-logo.png" alt="" width={112} height={112} className="brand-logo" />
+          <span>Vibe AI</span>
+        </div>
         {children}
         <Scripts />
       </body>

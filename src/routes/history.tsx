@@ -9,12 +9,12 @@ import { MODES } from "@/lib/modes";
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "Chat History — Saqib.ai" },
+      { title: "Chat History — Vibe AI" },
       {
         name: "description",
-        content: "Reopen or delete your locally saved Saqib.ai conversations.",
+        content: "Reopen or delete your locally saved Vibe AI conversations.",
       },
-      { property: "og:title", content: "Chat History — Saqib.ai" },
+      { property: "og:title", content: "Chat History — Vibe AI" },
       {
         property: "og:description",
         content: "Your saved conversations, stored only in this browser.",

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Saqib.ai",
-  "short_name": "Saqib.ai",
+  "name": "Vibe AI",
+  "short_name": "Vibe AI",
   "description": "Four AI chat modes with saved history and voice input.",
   "start_url": "/",
   "scope": "/",
