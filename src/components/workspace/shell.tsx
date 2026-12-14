@@ -8,8 +8,10 @@ export function WorkspaceShell({
   mode,
   children,
   onNew,
+  section,
 }: {
   mode: WorkspaceMode;
+  section?: string;
   children: ReactNode;
   onNew?: () => void;
 }) {
@@ -83,7 +85,7 @@ export function WorkspaceShell({
             <span className="header-chevron">⌄</span>
           </Link>
           <div className="header-right">
-            <span className="mode-badge">{active.short}</span>
+            <span className="mode-badge">{section ?? active.short}</span>
             <FalKeySettings />
             <div className="profile-avatar" title="Your profile">
               S
