@@ -1,5 +1,6 @@
 import type { GeminiChatMessage } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
+import { IDENTITY_PROMPT } from "@/lib/identity";
 export const photoSchema = z
   .string()
   .max(6_000_000)
@@ -20,8 +21,7 @@ export function visionMessages(input: z.infer<typeof visionInputSchema>): Gemini
   return [
     {
       role: "system",
-      content:
-        "You are Vibe AI. Look carefully at supplied photos and answer the user's question accurately. Do not invent details you cannot see. Match the user's language, including Hindi and Hinglish. If the photo is unclear, say so.",
+      content: `${IDENTITY_PROMPT} Look carefully at supplied photos and answer the user's question accurately. Do not invent details you cannot see. If the photo is unclear, say so.`,
     },
     ...input.messages.map((m): GeminiChatMessage =>
       m.image

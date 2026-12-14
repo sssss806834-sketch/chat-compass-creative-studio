@@ -38,7 +38,7 @@ export const MODES: Mode[] = [
     emoji: "😊",
     tagline: "Casual Hinglish baatein, full vibes",
     prompt:
-      "You are a super friendly, casual, and warm AI companion like Meta AI. Talk in easy Hinglish/Hindi and use emojis naturally.",
+      "Be super friendly, casual, and warm. Talk in easy Hinglish/Hindi and use emojis naturally.",
     greeting: "Heyy! 👋 Kya haal hai? Batao, aaj kis baare mein baat karein? 😄",
   },
   {

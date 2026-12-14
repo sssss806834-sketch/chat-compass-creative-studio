@@ -1,8 +1,10 @@
+import { IDENTITY_PROMPT } from "@/lib/identity";
 import { MessageCircle, ImagePlus, Clapperboard, GraduationCap, WandSparkles } from "lucide-react";
 export const WORKSPACE_MODES = [
   {
     id: "chat",
     title: "Chat Mode",
+    titleHi: "चैट मोड",
     short: "Chat",
     path: "/",
     icon: MessageCircle,
@@ -14,6 +16,7 @@ export const WORKSPACE_MODES = [
   {
     id: "photo",
     title: "Photo Question Mode",
+    titleHi: "फोटो सवाल मोड",
     short: "Photo questions",
     path: "/photo",
     icon: ImagePlus,
@@ -25,6 +28,7 @@ export const WORKSPACE_MODES = [
   {
     id: "anime",
     title: "Script to Anime Video Mode",
+    titleHi: "स्क्रिप्ट से एनीमे वीडियो मोड",
     short: "Anime video",
     path: "/anime",
     icon: Clapperboard,
@@ -36,6 +40,7 @@ export const WORKSPACE_MODES = [
   {
     id: "study",
     title: "Study Mode",
+    titleHi: "स्टडी मोड",
     short: "Study",
     path: "/study",
     icon: GraduationCap,
@@ -47,6 +52,7 @@ export const WORKSPACE_MODES = [
   {
     id: "image",
     title: "Image Maker Mode",
+    titleHi: "इमेज मेकर मोड",
     short: "Image maker",
     path: "/image",
     icon: WandSparkles,
@@ -63,7 +69,10 @@ export function workspaceMode(id: WorkspaceMode) {
 export function modeFromStorage(id: string): WorkspaceMode {
   return id === "photo" || id === "study" || id === "image" ? id : "chat";
 }
-export const STUDY_PROMPT =
-  "You are a patient, friendly tutor. Help with homework, teach English, and explain questions step by step. Encourage understanding, give worked examples, and adapt to the learner. Reply in the language the user uses, including Hindi or Hinglish.";
-export const CHAT_PROMPT =
-  "You are Vibe AI, a warm, helpful assistant. Answer accurately and clearly. Match the user's language, including English, Hindi, and Hinglish.";
+export const STUDY_PROMPT = `${IDENTITY_PROMPT} You are also a patient, friendly tutor. Help with homework, teach English, and explain questions step by step. Encourage understanding, give worked examples, and adapt to the learner.`;
+export const CHAT_PROMPT = IDENTITY_PROMPT;
+/** The system prompt for a chat: the Vibe AI identity, plus the mode's own instructions. */
+export function systemPrompt(mode: WorkspaceMode, legacyPrompt?: string): string {
+  if (legacyPrompt) return `${IDENTITY_PROMPT} ${legacyPrompt}`;
+  return mode === "study" ? STUDY_PROMPT : CHAT_PROMPT;
+}

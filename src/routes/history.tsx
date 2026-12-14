@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, History, MessageSquareText, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { deleteThread, readThreads, type ChatThread } from "@/lib/chat-storage";
+import { deleteThread, type ChatThread } from "@/lib/chat-storage";
+import { useThreads } from "@/hooks/use-threads";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { Button } from "@/components/ui/button";
 import { MODES } from "@/lib/modes";
@@ -31,18 +31,15 @@ function modeFor(thread: ChatThread) {
 }
 
 function HistoryPage() {
-  const [threads, setThreads] = useState<ChatThread[] | null>(null);
-
-  useEffect(() => setThreads(readThreads()), []);
+  const threads = useThreads();
 
   const remove = (id: string) => {
     if (!window.confirm("Delete this chat permanently? This cannot be undone.")) return;
     deleteThread(id);
-    setThreads(readThreads());
   };
 
   return (
-    <WorkspaceShell mode="chat">
+    <WorkspaceShell mode="chat" section="History">
       <main className="overflow-y-auto w-full flex-1">
         <div className="mx-auto min-h-screen max-w-2xl px-4 py-6 sm:px-5 sm:py-10">
           <div className="flex items-center gap-3">
@@ -112,6 +109,7 @@ function HistoryPage() {
                     </Link>
                     <Button
                       type="button"
+                      variant="ghost"
                       onClick={() => remove(thread.id)}
                       aria-label={`Delete ${thread.title}`}
                       title="Delete chat"

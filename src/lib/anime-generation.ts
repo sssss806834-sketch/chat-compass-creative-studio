@@ -2,6 +2,7 @@ import { FAL_KEY_STORAGE } from "@/lib/modes";
 export async function generateAnime(
   script: string,
   onStatus: (status: string) => void,
+  signal?: AbortSignal,
 ): Promise<string> {
   const key = localStorage.getItem(FAL_KEY_STORAGE);
   if (!key) throw new Error("Add your fal.ai API key in Settings first.");
@@ -37,6 +38,7 @@ export async function generateAnime(
     throw new Error("fal.ai returned an invalid video job.");
   for (;;) {
     await new Promise((resolve) => setTimeout(resolve, 4000));
+    if (signal?.aborted) throw new Error("Stopped.");
     const response = await fetch(job.status_url, { headers });
     if (!response.ok)
       throw new Error(
