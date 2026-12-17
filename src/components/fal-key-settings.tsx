@@ -1,4 +1,4 @@
-import { Settings } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Dialog,
@@ -9,18 +9,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { FAL_KEY_STORAGE, KEY_STORAGE, MODEL_STORAGE, DEFAULT_MODEL, MODELS } from "@/lib/modes";
+import { FAL_KEY_STORAGE } from "@/lib/modes";
 
+/** The fal.ai key for Anime Video; shown only on that screen. */
 export function FalKeySettings() {
-  const [groq, setGroq] = useState("");
-  const [model, setModel] = useState(DEFAULT_MODEL);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    setGroq(localStorage.getItem(KEY_STORAGE) ?? "");
-    setModel(localStorage.getItem(MODEL_STORAGE) ?? DEFAULT_MODEL);
     const stored = localStorage.getItem(FAL_KEY_STORAGE) ?? "";
     setValue(stored);
     setSaved(!!stored);
@@ -30,8 +27,6 @@ export function FalKeySettings() {
     const trimmed = value.trim();
     if (trimmed) localStorage.setItem(FAL_KEY_STORAGE, trimmed);
     else localStorage.removeItem(FAL_KEY_STORAGE);
-    if (groq.trim()) localStorage.setItem(KEY_STORAGE, groq.trim());
-    localStorage.setItem(MODEL_STORAGE, model);
     setSaved(!!trimmed);
     setOpen(false);
   };
@@ -39,20 +34,22 @@ export function FalKeySettings() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        aria-label={saved ? "Settings — fal.ai key saved" : "Settings — fal.ai key not saved"}
-        className="relative shrink-0 rounded-full p-2 transition hover:bg-muted"
+        aria-label={saved ? "fal.ai key saved" : "fal.ai key not saved"}
+        className="flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-xs text-muted-foreground transition hover:bg-muted"
       >
-        <Settings className="size-5" />
+        <KeyRound className="size-4" />
+        fal.ai key
         <span
           aria-hidden
-          className={`absolute -top-1 -right-1 size-3 rounded-full border-2 border-background ${saved ? "bg-success" : "bg-destructive"}`}
+          className={`size-2 rounded-full ${saved ? "bg-success" : "bg-destructive"}`}
         />
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Vibe AI Settings</DialogTitle>
+          <DialogTitle>Anime Video key</DialogTitle>
           <DialogDescription>
-            Your keys stay in this browser. Photo answers and image creation use AI credits.
+            Anime video fal.ai se banta hai. Apni fal.ai API key yahan paste karo; ye sirf isi
+            browser me save hoti hai.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -62,40 +59,14 @@ export function FalKeySettings() {
           }}
           className="space-y-4"
         >
-          <label className="block text-sm font-medium">fal.ai API key</label>
           <input
             type="password"
             aria-label="fal.ai API key"
             value={value}
             onChange={(event) => setValue(event.target.value)}
             placeholder="Enter fal.ai API Key"
-            className="w-full rounded-lg border bg-input/30 px-3 py-2 text-sm outline-hidden focus:border-primary"
+            className="w-full rounded-lg border bg-background px-3 py-2 text-sm outline-hidden focus:border-primary"
           />
-          <label className="block text-sm font-medium">
-            Groq API key
-            <input
-              type="password"
-              value={groq}
-              onChange={(e) => setGroq(e.target.value)}
-              placeholder="Enter Groq API Key"
-              className="mt-2 w-full rounded-lg border bg-background px-3 py-2 text-sm"
-            />
-          </label>
-          <label className="block text-sm font-medium">
-            Chat model
-            <select
-              aria-label="Chat model"
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="mt-2 w-full rounded-lg border bg-background px-3 py-2 text-sm"
-            >
-              {MODELS.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-          </label>
           <Button type="submit" className="w-full">
             Save
           </Button>

@@ -21,27 +21,17 @@ import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { WorkspaceShell } from "@/components/workspace/shell";
-import {
-  workspaceMode,
-  CHAT_PROMPT,
-  STUDY_PROMPT,
-  type WorkspaceMode,
-} from "@/lib/workspace-modes";
-import {
-  DEFAULT_MODEL,
-  KEY_STORAGE,
-  MODEL_STORAGE,
-  MODES,
-  modelLabel,
-  type Mode,
-} from "@/lib/modes";
+import { workspaceMode, systemPrompt, type WorkspaceMode } from "@/lib/workspace-modes";
+import { MODES, type Mode } from "@/lib/modes";
+import { GEMINI_KEY_MISSING, getGeminiKey, openGeminiKey, streamGemini } from "@/lib/gemini";
+import { FalKeySettings } from "@/components/fal-key-settings";
 import {
   createThread,
   updateThreadMessages,
   type ChatMessage,
   type ChatThread,
 } from "@/lib/chat-storage";
-import { answerPhoto, makeImage } from "@/lib/creative.functions";
+import { makeImage } from "@/lib/creative.functions";
 import { generateAnime } from "@/lib/anime-generation";
 import { useSpeechRecognition, type VoiceLanguage } from "@/hooks/use-speech-recognition";
 
@@ -153,7 +143,6 @@ export function ChatWorkspace({
   const cameraRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
-  const photoFn = useServerFn(answerPhoto);
   const imageFn = useServerFn(makeImage);
   const speech = useSpeechRecognition(setText);
   useEffect(() => {
@@ -208,11 +197,10 @@ export function ChatWorkspace({
       setError("Add a photo before asking your question.");
       return;
     }
-    const vision =
-      !!attachment || mode === "photo" || messages.some((m) => m.image && m.role === "user");
-    const key = localStorage.getItem(KEY_STORAGE);
-    if (!vision && (mode === "chat" || mode === "study") && !key) {
-      setError("Add your Groq API key in Settings to start chatting.");
+    const key = getGeminiKey();
+    if (mode !== "anime" && mode !== "image" && !key) {
+      setError(GEMINI_KEY_MISSING);
+      openGeminiKey();
       return;
     }
     const user: ChatMessage = {
@@ -251,69 +239,14 @@ export function ChatWorkspace({
         const result = await imageFn({ data: { prompt: question } });
         if (result.error) throw new Error(result.error);
         setMessages([...history, { role: "assistant", content: "", image: result.image }]);
-      } else if (vision) {
-        const result = await photoFn({ data: { messages: history.slice(-40) } });
-        if (result.text) setMessages([...history, { role: "assistant", content: result.text }]);
-        if (result.error) throw new Error(result.error);
       } else {
-        const selectedModel = localStorage.getItem(MODEL_STORAGE) || DEFAULT_MODEL;
-        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-          body: JSON.stringify({
-            model: selectedModel,
-            stream: true,
-            messages: [
-              {
-                role: "system",
-                content: legacyMode?.prompt ?? (mode === "study" ? STUDY_PROMPT : CHAT_PROMPT),
-              },
-              ...history,
-            ],
-          }),
+        const photo = history.some((m) => m.image && m.role === "user");
+        await streamGemini({
+          key,
+          system: `${systemPrompt(mode, legacyMode?.prompt)}${photo ? " Look carefully at supplied photos and answer the user's question accurately. Do not invent details you cannot see. If the photo is unclear, say so." : ""}`,
+          messages: history.slice(-40),
+          onText: (answer) => setMessages([...history, { role: "assistant", content: answer }]),
         });
-        if (!response.ok || !response.body)
-          throw new Error(
-            response.status === 401
-              ? "Your Groq key was rejected. Check it in Settings."
-              : response.status === 429
-                ? "Groq is busy. Please wait a moment before trying again."
-                : response.status === 400 || response.status === 404
-                  ? `${modelLabel(selectedModel)} is unavailable for your key. Choose another model in Settings.`
-                  : "The answer could not finish. Please try again later.",
-          );
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        let answer = "";
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
-          for (const line of lines) {
-            if (!line.startsWith("data:")) continue;
-            const raw = line.slice(5).trim();
-            if (raw === "[DONE]") continue;
-            try {
-              const chunk: {
-                choices?: { delta?: { content?: string } }[];
-                error?: { message?: string };
-              } = JSON.parse(raw);
-              if (chunk.error) throw new Error("The answer was interrupted.");
-              const delta = chunk.choices?.[0]?.delta?.content;
-              if (delta) {
-                answer += delta;
-                setMessages([...history, { role: "assistant", content: answer }]);
-              }
-            } catch (caught) {
-              if (caught instanceof SyntaxError) continue;
-              throw caught;
-            }
-          }
-        }
-        if (!answer) throw new Error("No answer came back. Please try again later.");
       }
     } catch (caught) {
       setError(
@@ -333,7 +266,13 @@ export function ChatWorkspace({
       <main className="workspace-body">
         {messages.length === 0 ? (
           <section className="welcome">
-            <img src="/vibe-logo.png" alt="Vibe AI logo" width={56} height={56} className="welcome-spark brand-logo" />
+            <img
+              src="/vibe-logo.png"
+              alt="Vibe AI logo"
+              width={56}
+              height={56}
+              className="welcome-spark brand-logo"
+            />
             <h1 className="brand-gradient">{active.heading}</h1>
             <p>{active.subtitle}</p>
             <div className="suggestions">
@@ -380,7 +319,11 @@ export function ChatWorkspace({
                     <div className="mt-2 flex gap-2">
                       {m.image ? (
                         <Button asChild variant="ghost" size="icon" title="Download image">
-                          <a href={m.image} download="vibe-ai-image.png" aria-label="Download image">
+                          <a
+                            href={m.image}
+                            download="vibe-ai-image.png"
+                            aria-label="Download image"
+                          >
                             <Download />
                           </a>
                         </Button>
@@ -505,6 +448,7 @@ export function ChatWorkspace({
                     </PopoverContent>
                   </Popover>
                 )}
+                {mode === "anime" && <FalKeySettings />}
                 <span className="composer-hint">
                   {mode === "image"
                     ? "Image creation"

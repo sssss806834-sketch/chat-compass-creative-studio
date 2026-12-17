@@ -34,3 +34,5 @@ use the editor.
 - Home-screen support is manifest-only, with shared mobile head tags in the root route; no service worker is registered because offline use is not requested.
 
 - Script to Anime Video calls fal.ai directly from the browser with the user-supplied key in localStorage (`fal_api_key`), via the queue API; no backend.
+
+- Chat, Study and Photo answers call the Gemini API directly from the browser with the user-supplied key in localStorage (`gemini_api_key`), because the user wants bring-your-own-key only; logic lives in `src/lib/gemini.ts`.

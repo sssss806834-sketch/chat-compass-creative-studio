@@ -1,35 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { visionInputSchema, visionMessages } from "@/lib/vision-input";
-export const answerPhoto = createServerFn({ method: "POST" })
-  .inputValidator((input) => visionInputSchema.parse(input))
-  .handler(async ({ data }): Promise<{ text: string; error: string }> => {
-    const { streamChatCompletion, GatewayError } = await import("@lovable.dev/ai-gateway");
-    let text = "";
-    try {
-      const stream = await streamChatCompletion({
-        model: "google/gemini-3.8-flash",
-        messages: visionMessages(data),
-      });
-      for await (const event of stream) {
-        if ("choices" in event) text += event.choices?.[0]?.delta?.content ?? "";
-      }
-      return { text, error: text ? "" : "The photo could not be understood. Try a clearer photo." };
-    } catch (error) {
-      if (error instanceof GatewayError) {
-        console.error("Photo answer failed", error.code, error.ids);
-        return {
-          text,
-          error:
-            error.httpStatus === 402
-              ? "AI credits are needed for photo answers. Please add credits before trying again."
-              : "The photo answer could not finish. Your question is still here; please try again later.",
-        };
-      }
-      console.error("Photo answer failed");
-      return { text, error: "The photo answer could not finish. Please try again later." };
-    }
-  });
 export const makeImage = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ prompt: z.string().trim().min(1).max(4000) }).parse(input))
   .handler(async ({ data }): Promise<{ image: string; error: string }> => {

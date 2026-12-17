@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Plus, History, PanelLeftClose, ArrowUpRight } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { FalKeySettings } from "@/components/fal-key-settings";
-import { WORKSPACE_MODES, workspaceMode, type WorkspaceMode } from "@/lib/workspace-modes";
+import { ChevronRight, Plus, History, ArrowUpRight } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { GeminiKeySettings } from "@/components/gemini-key-settings";
+import { MENU_MODES, workspaceMode, type WorkspaceMode } from "@/lib/workspace-modes";
+
 export function WorkspaceShell({
   mode,
   children,
@@ -15,78 +15,83 @@ export function WorkspaceShell({
   children: ReactNode;
   onNew?: () => void;
 }) {
-  const [expanded, setExpanded] = useState(true);
+  const [open, setOpen] = useState(false);
   const active = workspaceMode(mode);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const close = () => setOpen(false);
+
   return (
     <div className="workspace-shell">
-      <aside className={`workspace-sidebar ${expanded ? "is-expanded" : ""}`} aria-label="Modes">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setExpanded(!expanded)}
-          aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
-          title={expanded ? "Collapse sidebar" : "Expand sidebar"}
-          className="sidebar-menu"
-        >
-          {expanded ? <PanelLeftClose /> : <Menu />}
-        </Button>
-        <div className="sidebar-brand">
-          <img src="/vibe-logo.png" alt="" width={28} height={28} className="brand-logo" />
-          <span>Vibe AI</span>
-        </div>
-        <Button
-          variant="secondary"
-          className="new-chat"
-          title="New chat"
-          aria-label="New chat"
-          onClick={
-            onNew ??
-            (() => {
-              window.location.href = active.path;
-            })
-          }
-        >
-          <Plus />
-          <span>New chat</span>
-        </Button>
-        <p className="sidebar-label">YOUR SPACE</p>
-        <nav className="mode-nav">
-          {WORKSPACE_MODES.map((item) => (
-            <Button
-              key={item.id}
-              asChild
-              variant="ghost"
-              className={`mode-link ${mode === item.id ? "is-active" : ""}`}
-            >
-              <Link to={item.path} aria-label={item.title} title={item.title}>
-                <item.icon />
-                <span>{item.short}</span>
+      {open && <div className="side-backdrop" onClick={close} aria-hidden />}
+      <aside
+        id="side-menu"
+        className={`side-drawer ${open ? "is-open" : ""}`}
+        aria-label="Menu"
+        inert={!open}
+      >
+        <nav className="drawer-nav">
+          {MENU_MODES.map((item) => {
+            const target = workspaceMode(item.id);
+            return (
+              <Link
+                key={item.id}
+                to={target.path}
+                onClick={close}
+                className={`drawer-link ${mode === item.id ? "is-active" : ""}`}
+              >
+                <target.icon />
+                <span>{item.label}</span>
               </Link>
-            </Button>
-          ))}
+            );
+          })}
         </nav>
-        <div className="sidebar-bottom">
-          <Button asChild variant="ghost" className="mode-link">
-            <Link to="/history" title="Chat history" aria-label="Chat history">
-              <History />
-              <span>Chat history</span>
-            </Link>
-          </Button>
-          <div className="sidebar-note">
-            <span className="status-dot" /> A little more possible.
-          </div>
+        <div className="drawer-extra">
+          <button
+            type="button"
+            className="drawer-link is-small"
+            onClick={() => {
+              close();
+              if (onNew) onNew();
+              else window.location.href = active.path;
+            }}
+          >
+            <Plus />
+            <span>New chat</span>
+          </button>
+          <Link to="/history" onClick={close} className="drawer-link is-small">
+            <History />
+            <span>Chat history</span>
+          </Link>
         </div>
       </aside>
       <div className="workspace-main">
         <header className="workspace-header">
-          <Link to="/" className="header-brand">
-            <img src="/vibe-logo.png" alt="" width={32} height={32} className="brand-logo" />
-            <span className="brand-gradient">Vibe AI</span>
-            <span className="header-chevron">⌄</span>
-          </Link>
+          <div className="header-left">
+            <button
+              type="button"
+              className={`side-arrow ${open ? "is-open" : ""}`}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="side-menu"
+              onClick={() => setOpen(!open)}
+            >
+              <ChevronRight />
+            </button>
+            <Link to="/" className="header-brand">
+              <img src="/vibe-logo.png" alt="" width={32} height={32} className="brand-logo" />
+              <span className="brand-gradient">Vibe AI</span>
+            </Link>
+          </div>
           <div className="header-right">
             <span className="mode-badge">{section ?? active.short}</span>
-            <FalKeySettings />
+            <GeminiKeySettings />
             <div className="profile-avatar" title="Your profile">
               S
             </div>

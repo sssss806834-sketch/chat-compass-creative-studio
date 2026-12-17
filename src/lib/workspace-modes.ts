@@ -63,6 +63,13 @@ export const WORKSPACE_MODES = [
   },
 ] as const;
 export type WorkspaceMode = (typeof WORKSPACE_MODES)[number]["id"];
+/** The options in the side menu that the arrow opens, in order. */
+export const MENU_MODES: { id: WorkspaceMode; label: string }[] = [
+  { id: "chat", label: "Chat" },
+  { id: "photo", label: "Photo" },
+  { id: "anime", label: "Anime Video" },
+  { id: "study", label: "Study" },
+];
 export function workspaceMode(id: WorkspaceMode) {
   return WORKSPACE_MODES.find((m) => m.id === id) ?? WORKSPACE_MODES[0];
 }

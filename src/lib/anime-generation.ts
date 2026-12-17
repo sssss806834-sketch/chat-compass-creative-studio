@@ -5,7 +5,7 @@ export async function generateAnime(
   signal?: AbortSignal,
 ): Promise<string> {
   const key = localStorage.getItem(FAL_KEY_STORAGE);
-  if (!key) throw new Error("Add your fal.ai API key in Settings first.");
+  if (!key) throw new Error("Add your fal.ai key with the fal.ai key button below first.");
   const headers = { Authorization: `Key ${key}`, "Content-Type": "application/json" };
   const start = await fetch(
     "https://queue.fal.run/fal-ai/kling-video/v1.6/standard/text-to-video",
@@ -25,7 +25,7 @@ export async function generateAnime(
   if (!start.ok)
     throw new Error(
       start.status === 401 || start.status === 403
-        ? "Your fal.ai key was rejected. Check it in Settings."
+        ? "Your fal.ai key was rejected. Check it with the fal.ai key button below."
         : "fal.ai could not start the video. Check your balance and try again.",
     );
   const job: { status_url?: string; response_url?: string } = await start.json();
